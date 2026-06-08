@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS | Advanced Student Registration System</title>
+  <meta name="description" content="A sleek, responsive, and secure Student Registration System built with Bootstrap 5, custom glassmorphism styling, and pure JavaScript.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-theme">
+
+  <!-- Background decorative glows -->
+  <div class="decor-glow glow-1"></div>
+  <div class="decor-glow glow-2"></div>
+  <div class="decor-glow glow-3"></div>
+
+  <div class="container py-5">
+    <!-- Header Area -->
+    <header class="text-center mb-5 fade-in">
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-2 bg-glass rounded-pill border border-glass-subtle mb-3">
+        <span class="pulse-indicator"></span>
+        <span class="text-glow text-uppercase font-outfit fs-7 tracking-wider fw-bold">Live Portal</span>
+      </div>
+      <h1 class="display-4 font-outfit fw-extrabold text-glow mb-2">NEXUS ACADEMY</h1>
+      <p class="text-muted fs-5">Next-Gen <span class="highlight-title">Student Registration</span> and Records Portal</p>
+    </header>
+
+    <!-- Metrics Bar -->
+    <div class="row g-4 mb-5 justify-content-center fade-in">
+      <!-- Total Registrations Card -->
+      <div class="col-md-4 col-sm-6">
+        <div class="stat-card bg-glass border border-glass p-4 rounded-4 d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-muted d-block mb-1 fs-7">Total Enrolled</span>
+            <span class="display-6 font-outfit fw-bold text-glow" id="stat-total-students">0</span>
+          </div>
+          <div class="stat-icon bg-violet-gradient text-white rounded-3 fs-3 d-flex align-items-center justify-content-center">
+            <i class="bi bi-people-fill"></i>
+          </div>
+        </div>
+      </div>
+      <!-- active courses -->
+      <div class="col-md-4 col-sm-6">
+        <div class="stat-card bg-glass border border-glass p-4 rounded-4 d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-muted d-block mb-1 fs-7">Active Programs</span>
+            <span class="display-6 font-outfit fw-bold text-glow" id="stat-active-courses">0</span>
+          </div>
+          <div class="stat-icon bg-blue-gradient text-white rounded-3 fs-3 d-flex align-items-center justify-content-center">
+            <i class="bi bi-journal-bookmark-fill"></i>
+          </div>
+        </div>
+      </div>
+      <!-- overall engagement -->
+      <div class="col-md-4 col-sm-12">
+        <div class="stat-card bg-glass border border-glass p-4 rounded-4 d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-muted d-block mb-1 fs-7">Overall Engagement</span>
+            <span class="display-6 font-outfit fw-bold text-glow fs-4 py-2 d-block" id="stat-engagement-metric">0.0%</span>
+          </div>
+          <div class="stat-icon bg-green-gradient text-white rounded-3 fs-3 d-flex align-items-center justify-content-center">
+            <i class="bi bi-activity"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area (Stacked Layout) -->
+    <div class="row g-4 justify-content-center">
+      
+      <!-- 1. Analytics & Visual Charts (Stacked First) -->
+      <div class="col-12 mb-4">
+        <div class="card bg-glass border border-glass rounded-4 shadow-lg overflow-hidden">
+          <div class="card-body p-4 p-md-5">
+            <div class="mb-4">
+              <h2 class="h4 font-outfit fw-bold mb-1 header-registered">Portal Analytics & Insights</h2>
+              <p class="text-muted mb-0 fs-7">Visual tracking of program enrollment distribution and visitor participation statistics</p>
+            </div>
+            
+            <div class="row g-4">
+              <!-- Chart 1: Student Distribution -->
+              <div class="col-lg-6">
+                <div class="chart-container p-4 rounded-3 bg-glass-footer border-top-warm h-100">
+                  <h3 class="h6 font-outfit fw-bold text-cream mb-3">Student Distribution by Program</h3>
+                  <div class="chart-canvas-wrapper position-relative" style="height: 280px; width: 100%;">
+                    <canvas id="studentDistributionChart"></canvas>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Chart 2: Visitor Engagement -->
+              <div class="col-lg-6">
+                <div class="chart-container p-4 rounded-3 bg-glass-footer border-top-warm h-100">
+                  <h3 class="h6 font-outfit fw-bold text-cream mb-3">Visitor & Participant Activity</h3>
+                  <div class="chart-canvas-wrapper position-relative" style="height: 280px; width: 100%;">
+                    <canvas id="visitorActivityChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Registered Students Grid (Stacked Second) -->
+      <div class="col-12 mb-4">
+        <div class="card bg-glass border border-glass rounded-4 shadow-lg overflow-hidden">
+          <div class="card-body p-4 p-md-5 d-flex flex-column">
+            
+            <!-- Grid Controls/Search -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+              <div>
+                <h2 class="h4 font-outfit fw-bold mb-1 header-registered">Registered Students</h2>
+                <p class="text-muted mb-0 fs-7">Browse and manage active registration records in real time</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <div class="position-relative search-wrapper">
+                  <i class="bi bi-search search-icon text-muted"></i>
+                  <input type="text" 
+                         class="form-control search-input bg-transparent border-glass-subtle ps-5 py-2 fs-7" 
+                         id="search-box" 
+                         placeholder="Search students...">
+                </div>
+                <!-- Export to CSV option -->
+                <button class="btn btn-export p-2 rounded-3 border-glass-subtle fs-7 text-muted" id="btn-export-csv" title="Export as CSV">
+                  <i class="bi bi-file-earmark-arrow-down-fill text-glow"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Students Card Carousel Container -->
+            <div id="students-grid-container" class="flex-grow-1">
+              <!-- Empty State Display -->
+              <div class="text-center py-5 my-3 d-flex flex-column align-items-center justify-content-center" id="empty-state">
+                <div class="empty-icon bg-glass border border-glass rounded-circle d-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-inbox-fill text-muted fs-2"></i>
+                </div>
+                <h3 class="h5 font-outfit fw-semibold mb-1 text-muted">No student records found</h3>
+                <p class="text-muted fs-7 max-w-350">Add registrations using the registration panel below to populate the database.</p>
+              </div>
+
+              <!-- Active Data Cards Grid (Continuous Auto Scrolling Marquee) -->
+              <div class="slider-container position-relative">
+                <!-- Navigation Buttons -->
+                <button class="slider-btn prev-btn d-none" id="slider-prev-btn" aria-label="Previous Page">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="slider-btn next-btn d-none" id="slider-next-btn" aria-label="Next Page">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+                
+                <div class="slider-track-container overflow-hidden">
+                  <div class="row g-4 d-none" id="students-list">
+                    <!-- JS will dynamically insert and clone card elements here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Registration Form Card (Stacked Third) -->
+      <div class="col-lg-8 col-xl-7">
+        <div class="card bg-glass border border-glass rounded-4 shadow-lg overflow-hidden" id="form-card-container">
+          <!-- Glass Card Border Accent -->
+          <div class="glow-accent-top"></div>
+          
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <div>
+                <h2 class="h3 font-outfit fw-bold mb-1" id="form-title">Student Registration</h2>
+                <p class="text-muted mb-0 fs-7" id="form-subtitle">Enter student credentials to enroll</p>
+              </div>
+              <div class="edit-badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold fs-8 d-none" id="edit-badge">
+                <i class="bi bi-pencil-square me-1"></i> EDIT MODE
+              </div>
+            </div>
+
+            <!-- Form -->
+            <form id="registration-form" novalidate autocomplete="off">
+              
+              <!-- Optional Photo Upload Drag & Drop Zone -->
+              <div class="mb-4">
+                <label class="form-label text-muted fs-7 mb-2 fw-medium">Student Photo (Optional)</label>
+                <div class="photo-dropzone d-flex flex-column align-items-center justify-content-center p-4 rounded-3 text-center border-glass-subtle position-relative" id="photo-dropzone">
+                  <input type="file" id="photoInput" accept="image/*" class="d-none">
+                  <div class="dropzone-icon fs-2 text-muted mb-2" id="dropzone-icon">
+                    <i class="bi bi-cloud-arrow-up-fill"></i>
+                  </div>
+                  <p class="mb-1 fs-7 fw-medium text-cream" id="dropzone-text">Drag & drop student photo here, or click to browse</p>
+                  <p class="text-muted fs-8 mb-0" id="dropzone-info">Supports JPG, PNG (Max 1MB)</p>
+                  
+                  <!-- Preview overlay -->
+                  <div class="dropzone-preview position-absolute w-100 h-100 top-0 start-0 rounded-3 d-none align-items-center justify-content-center" id="dropzone-preview">
+                    <img src="" alt="Preview" class="preview-img rounded-circle" id="preview-img">
+                    <button type="button" class="btn btn-remove-photo btn-sm position-absolute top-0 end-0 m-2 rounded-circle d-flex align-items-center justify-content-center" id="btn-remove-photo" title="Remove photo">
+                      <i class="bi bi-x-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2-Column Fields Grid -->
+              <div class="row g-3">
+                <!-- Full Name Field -->
+                <div class="col-md-6 mb-2">
+                  <div class="input-group-custom">
+                    <label for="fullName" class="form-label text-muted fs-7 mb-2 fw-medium">Full Name</label>
+                    <div class="input-wrapper position-relative">
+                      <i class="bi bi-person-fill input-icon text-muted"></i>
+                      <input type="text" 
+                             class="form-control bg-transparent border-glass-subtle" 
+                             id="fullName" 
+                             placeholder="Enter full name" 
+                             required>
+                      <div class="validation-dot position-absolute top-50 translate-middle-y end-3"></div>
+                    </div>
+                    <div class="invalid-feedback mt-1 fs-8 text-danger-glow"></div>
+                  </div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="col-md-6 mb-2">
+                  <div class="input-group-custom">
+                    <label for="email" class="form-label text-muted fs-7 mb-2 fw-medium">Email Address</label>
+                    <div class="input-wrapper position-relative">
+                      <i class="bi bi-envelope-fill input-icon text-muted"></i>
+                      <input type="email" 
+                             class="form-control bg-transparent border-glass-subtle" 
+                             id="email" 
+                             placeholder="name@example.com" 
+                             required>
+                      <div class="validation-dot position-absolute top-50 translate-middle-y end-3"></div>
+                    </div>
+                    <div class="invalid-feedback mt-1 fs-8 text-danger-glow"></div>
+                  </div>
+                </div>
+
+                <!-- Phone Number Field -->
+                <div class="col-md-6 mb-2">
+                  <div class="input-group-custom">
+                    <label for="phone" class="form-label text-muted fs-7 mb-2 fw-medium">Phone Number</label>
+                    <div class="input-wrapper position-relative">
+                      <i class="bi bi-telephone-fill input-icon text-muted"></i>
+                      <input type="tel" 
+                             class="form-control bg-transparent border-glass-subtle" 
+                             id="phone" 
+                             placeholder="e.g., +92 300 1234567" 
+                             required>
+                      <div class="validation-dot position-absolute top-50 translate-middle-y end-3"></div>
+                    </div>
+                    <div class="invalid-feedback mt-1 fs-8 text-danger-glow"></div>
+                  </div>
+                </div>
+
+                <!-- Course Selection Field (Expanded Program List) -->
+                <div class="col-md-6 mb-2">
+                  <div class="input-group-custom">
+                    <label for="courseName" class="form-label text-muted fs-7 mb-2 fw-medium">Course Selection</label>
+                    <div class="input-wrapper position-relative">
+                      <i class="bi bi-book-half input-icon text-muted"></i>
+                      <select class="form-select bg-transparent border-glass-subtle" 
+                              id="courseName" 
+                              required>
+                        <option value="" disabled selected class="bg-dropdown text-muted">Choose your program</option>
+                        <option value="Full-Stack Web Development" class="bg-dropdown">Full-Stack Web Development</option>
+                        <option value="Backend Development" class="bg-dropdown">Backend Development</option>
+                        <option value="Frontend Development" class="bg-dropdown">Frontend Development</option>
+                        <option value="Data Science & Artificial Intelligence" class="bg-dropdown">Data Science & AI</option>
+                        <option value="Mobile App Development (React Native)" class="bg-dropdown">Mobile App Dev</option>
+                        <option value="UI/UX & Interactive Design" class="bg-dropdown">UI/UX Design</option>
+                        <option value="Cloud Computing & DevOps" class="bg-dropdown">Cloud & DevOps</option>
+                        <option value="QA & Testing" class="bg-dropdown">QA & Testing</option>
+                      </select>
+                      <div class="validation-dot position-absolute top-50 translate-middle-y end-3"></div>
+                    </div>
+                    <div class="invalid-feedback mt-1 fs-8 text-danger-glow"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex flex-column gap-2 mt-4 pt-2">
+                <button type="submit" class="btn btn-action w-100 py-3 rounded-3 fw-bold" id="submit-btn">
+                  <i class="bi bi-person-plus-fill me-2" id="btn-icon"></i>
+                  <span id="btn-text">Submit Registration</span>
+                </button>
+                <button type="button" class="btn btn-glass-cancel py-3 rounded-3 fw-bold d-none" id="cancel-btn">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="success-toast" class="toast align-items-center text-white bg-success-toast border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex p-3 align-items-center">
+        <div class="toast-icon-wrapper me-3 d-flex align-items-center justify-content-center">
+          <i class="bi bi-check-circle-fill fs-5"></i>
+        </div>
+        <div class="toast-body flex-grow-1 font-outfit fw-medium" id="toast-message">
+          Student registered successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle with Popper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>
